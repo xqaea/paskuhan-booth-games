@@ -211,9 +211,13 @@ button.gcard strong {
   40%, 85% { opacity: 1; filter: drop-shadow(0 0 15px #ffd54f); }
   100% { opacity: .4; }
 }
+.demo-play { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  .att-demo span, .att-tap { animation: none; }
+  #attract.show, #attSlide.in { animation: none; }
+  .att-demo:not(.playing) span { animation: none; }
   .demo-star { top: 30%; }
   .demo-storm { top: 35%; }
   .demo-basket { left: 32%; }
+  .demo-play { display: inline-block; }
 }

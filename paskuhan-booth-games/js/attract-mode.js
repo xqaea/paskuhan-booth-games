@@ -22,7 +22,8 @@ function attractSlides(){
       <span class="demo-storm">⛈️</span>
       <span class="demo-basket">🧺</span>
     </div>
-    <div class="att-p">Catch stars. Dodge storms. Light up the parol!</div>`;
+    <div class="att-p">Catch stars. Dodge storms. Light up the parol!</div>
+    <button type="button" class="btn sec demo-play">Play preview</button>`;
   const s=[
     demo,
     `<div class="att-big">🎄</div><div class="att-h">Paskuhan Booth Games</div><div class="att-p">One PHINMA: <b style="color:#ff80ab">Love</b>, <b style="color:#ffd54f">Hope</b> &amp; <b style="color:#69f0ae">Joy</b><br>Play, win prizes, and share the Christmas spirit! 🎁</div>`,
@@ -47,14 +48,25 @@ function showAttract(){
   const slides=attractSlides(); attI=-1;
   $('attDots').innerHTML=slides.map(()=>'<i></i>').join('');
   const next=()=>{ attI=(attI+1)%slides.length; const el=$('attSlide'); el.classList.remove('in'); void el.offsetWidth; el.innerHTML=slides[attI]; el.classList.add('in'); [...$('attDots').children].forEach((d,i)=>d.classList.toggle('on',i===attI)); };
-  next(); attIv=setInterval(next,CONFIG.attractSlideSeconds*1000);
+  next(); attIv=setInterval(() => {
+    if (!document.activeElement?.matches('.demo-play')) next();
+  }, CONFIG.attractSlideSeconds*1000);
   $('attract').classList.add('show');
-  $('attract').querySelector('button').focus();
+  $('attract').querySelector('.att-tap').focus();
 }
 function hideAttract(){ if(!attOn) return; attOn=false; clearInterval(attIv); $('attract').classList.remove('show'); go('home'); Sound.sfx('start'); resetIdle(); }
 function resetIdle(){ clearTimeout(idleT); if(CONFIG.idleSeconds>0) idleT=setTimeout(showAttract,CONFIG.idleSeconds*1000); }
 ['pointerdown','pointermove','keydown','touchstart','wheel','input'].forEach(ev=>addEventListener(ev,()=>{ if(!attOn) resetIdle(); },{passive:true,capture:true}));
-$('attract').addEventListener('click',e=>{ e.stopPropagation(); hideAttract(); });
-addEventListener('keydown',event=>{ if(attOn && (event.key==='Enter' || event.key===' ')){ event.preventDefault(); hideAttract(); } });
+$('attract').addEventListener('click', event => {
+  event.stopPropagation();
+  const previewButton = event.target.closest('.demo-play');
+  if (previewButton) {
+    const playing = $('attSlide').querySelector('.att-demo').classList.toggle('playing');
+    previewButton.textContent = playing ? 'Pause preview' : 'Play preview';
+    return;
+  }
+  hideAttract();
+});
+addEventListener('keydown',event=>{ if(attOn && !event.target.closest?.('.demo-play') && (event.key==='Enter' || event.key===' ')){ event.preventDefault(); hideAttract(); } });
 $('attLights').innerHTML=$('lights').innerHTML;
 resetIdle();
