@@ -211,10 +211,7 @@ button.gcard strong {
   100% { opacity: .4; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #attract.show, .att-big, .att-orn, .att-demo span { animation: none; }
-  .demo-star { top: 30%; }
-  .demo-storm { top: 35%; }
-  .demo-basket { left: 32%; }
+  #attract.show, .att-big, .att-orn { animation: none; }
 }
 
 .header-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
