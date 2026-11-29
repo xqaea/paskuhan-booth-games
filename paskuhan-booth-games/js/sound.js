@@ -52,7 +52,7 @@ const Sound = (() => {
   function stopMusic(){ clearInterval(timer); timer=null; }
   function setMusic(v){ musicOn=v; store.set('pk_music',v); v?startMusic():stopMusic(); ui(); }
   function setSfx(v){ sfxOn=v; store.set('pk_sfx',v); ui(); }
-  function ui(){ $('musicBtn').style.opacity=musicOn?1:.4; $('sfxBtn').textContent=sfxOn?'🔊':'🔇'; }
+  function ui(){ $('musicBtn').style.opacity=musicOn?1:.4; $('sfxBtn').textContent=sfxOn?'Sound on':'Sound off'; }
   // Browsers only allow audio after the first click/tap/key press
   const unlock=()=>{ init(); startMusic(); };
   ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
