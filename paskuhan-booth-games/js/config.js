@@ -1,7 +1,7 @@
 /* ================== CONFIG (feel free to edit) ================== */
 const CONFIG = {
   spinThreshold: { love: 900, hope: 400, joy: 500 },   // minimum score to spin the Prize Wheel
-  prizes: ['Candy','Sticker','Mini Eraser','Chocolate'],
+  prizes: ['🍬 Candy','⭐ Sticker','🎁 Mini Eraser','🍫 Chocolate'],
   memorySeconds: 60,
   catchSeconds: 45,
   quizQuestions: 5,
@@ -13,26 +13,26 @@ const CONFIG = {
 };
 // [emoji, label, message] — 8 random pairs are picked every round
 const LOVE_CARDS = [
-  ['✦','Parol','The parol reminds us of the Star of Bethlehem, a light in the dark.'],
-  ['▣','Gift','Giving is one of the best ways to show love. '],
-  ['♢','Christmas Tree','Decorating together makes memories that last! ♢'],
-  ['♬','Bells','Church bells call us to Simbang Gabi. ♬'],
-  ['†','Simbang Gabi','Nine dawn Masses of faith, sacrifice and hope.'],
-  ['♫','Caroling','Sing with joy and share it with others! ♫'],
-  ['⊕','Bayanihan','Helping one another: that\'s One PHINMA! ⊕'],
-  ['♥','Love','Love is the true spirit of Christmas. ♥'],
-  ['❄︎','Santa','Be someone\'s Santa this Christmas! ❄︎'],
-  ['☃︎','Snowman','Stay cool and kind! ☃︎'],
-  ['⊙','Cookies','Share your treats, share your joy! ⊙'],
-  ['♨︎','Salabat','A warm drink and warm hearts after Simbang Gabi. ♨︎'],
-  ['♧','Angel','Be an angel to someone who needs help. ♧'],
-  ['♘','Reindeer','Teamwork makes the sleigh fly! ♘'],
-  ['◇','Hamon','Noche Buena is sweeter with family. ◇'],
-  ['∞','Ribbon','Wrap your gifts with love. ∞'],
-  ['♮','Stocking','Fill someone\'s day with kindness. ♮'],
-  ['✷','Hope','Hope shines brightest at Christmas. ✷'],
-  ['♱','Prayer','Pray for one another this season. ♱'],
-  ['✧','Joy','Celebrate the joy of being together! ✧'],
+  ['🌟','Parol','The parol reminds us of the Star of Bethlehem, a light in the dark.'],
+  ['🎁','Gift','Giving is one of the best ways to show love. 💝'],
+  ['🎄','Christmas Tree','Decorating together makes memories that last! 🎄'],
+  ['🔔','Bells','Church bells call us to Simbang Gabi. 🔔'],
+  ['🕯️','Simbang Gabi','Nine dawn Masses of faith, sacrifice and hope.'],
+  ['🎶','Caroling','Sing with joy and share it with others! 🎶'],
+  ['🤝','Bayanihan','Helping one another: that\'s One PHINMA! 🤝'],
+  ['❤️','Love','Love is the true spirit of Christmas. ❤️'],
+  ['🎅','Santa','Be someone\'s Santa this Christmas! 🎅'],
+  ['⛄','Snowman','Stay cool and kind! ⛄'],
+  ['🍪','Cookies','Share your treats, share your joy! 🍪'],
+  ['☕','Salabat','A warm drink and warm hearts after Simbang Gabi. ☕'],
+  ['👼','Angel','Be an angel to someone who needs help. 👼'],
+  ['🦌','Reindeer','Teamwork makes the sleigh fly! 🦌'],
+  ['🍖','Hamon','Noche Buena is sweeter with family. 🍖'],
+  ['🎀','Ribbon','Wrap your gifts with love. 🎀'],
+  ['🧦','Stocking','Fill someone\'s day with kindness. 🧦'],
+  ['✨','Hope','Hope shines brightest at Christmas. ✨'],
+  ['🙏','Prayer','Pray for one another this season. 🙏'],
+  ['🎉','Joy','Celebrate the joy of being together! 🎉'],
 ];
 // [question, [CORRECT answer first, wrong, wrong, wrong], fun fact] — choices are shuffled automatically
 const QUIZ = [
@@ -99,7 +99,7 @@ const QUIZ = [
   ['What plant do people traditionally kiss under at Christmas?',['Mistletoe','Holly','Poinsettia','Pine'],'Kissing under the mistletoe is an old tradition.'],
   ['Which red flower is a popular Christmas plant?',['Poinsettia','Rose','Sunflower','Sampaguita'],'Poinsettias are called "Christmas flowers".'],
   // Values & theme
-  ['What are the three values of our Paskuhan theme?',['Love, Hope & Joy','Faith, Peace & Unity','Joy, Gifts & Lights','Love, Peace & Light'],'One PHINMA: Love, Hope & Joy! '],
+  ['What are the three values of our Paskuhan theme?',['Love, Hope & Joy','Faith, Peace & Unity','Joy, Gifts & Lights','Love, Peace & Light'],'One PHINMA: Love, Hope & Joy! 💚'],
   ['What does "bayanihan" mean?',['Helping one another as a community','Singing carols','Eating together','Giving gifts'],'Bayanihan is the Filipino spirit of community.'],
   ['Which action best shows LOVE this Christmas?',['Sharing with someone in need','Keeping all the gifts','Ignoring classmates','Skipping family dinner'],'Love shows in how we share.'],
   ['Which action best shows HOPE?',['Encouraging a friend who is struggling','Giving up on your goals','Spreading rumors','Laughing at mistakes'],'A kind word can give someone hope.'],
@@ -107,9 +107,9 @@ const QUIZ = [
 ];
 const GAME_INFO = {
   love:{name:'Heart of Christmas',msg:'"Love is not measured by the gifts we give, but by how we care for one another." Thank you for sharing the love, North Stars! 💞'},
-  hope:{name:'Catch a Star',msg:'"Like a parol, may we be a light of hope to others." Keep shining this school year! ✦'},
-  joy:{name:'Joy Quiz Bee',msg:'"Joy is sweeter when it is shared." Merry Christmas! ♫'},
+  hope:{name:'Catch a Star',msg:'"Like a parol, may we be a light of hope to others." Keep shining this school year! 🌟'},
+  joy:{name:'Joy Quiz Bee',msg:'"Joy is sweeter when it is shared." Merry Christmas! 🎶'},
 };
 // Ornament designs for the Christmas Tree (ball:<color> or an emoji)
-const ORNAMENTS = ['ball:red','ball:gold','ball:blue','ball:silver','♥','☆','♬','▣','♧','☃︎'];
+const ORNAMENTS = ['ball:red','ball:gold','ball:blue','ball:silver','❤️','⭐','🔔','🎁','👼','⛄'];
 /* =============================================================== */

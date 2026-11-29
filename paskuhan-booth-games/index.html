@@ -12,10 +12,10 @@
   <header>
     <h1>Association of Computing Students Booth <small>One PHINMA: Love, Hope &amp; Joy</small></h1>
     <div class="tools">
-      <button class="icon-btn" id="musicBtn" title="Background music on/off">Music</button>
-      <button class="icon-btn" id="sfxBtn" title="Sound effects on/off">Sound</button>
-      <button class="icon-btn" onclick="toggleFS()" title="Fullscreen">Fullscreen</button>
-      <button class="icon-btn" onclick="go('home')" title="Home (Esc)">Home</button>
+      <button class="icon-btn" id="musicBtn" title="Background music on/off">🎵</button>
+      <button class="icon-btn" id="sfxBtn" title="Sound effects on/off">🔊</button>
+      <button class="icon-btn" onclick="toggleFS()" title="Fullscreen">🖥️</button>
+      <button class="icon-btn" onclick="go('home')" title="Home (Esc)">🏠</button>
     </div>
   </header>
   <div class="lights" id="lights"></div>
@@ -25,33 +25,33 @@
       <h2>Merry Christmas, North Stars!</h2>
       <p class="sub">Pick a game. Beat its target to earn a prize spin.</p>
       <div class="grid">
-        <button type="button" class="gcard hope featured" onclick="startGame('hope')"><span class="big" aria-hidden="true">✦</span><span class="tag">HOPE</span><strong>Catch a Star</strong><span>Catch stars, dodge storms, and light up the parol in 45 seconds!</span></button>
-        <button type="button" class="gcard love" onclick="startGame('love')"><span class="big" aria-hidden="true">♡</span><span class="tag">LOVE</span><strong>Heart of Christmas</strong><span>Match pairs of Christmas symbols in 60 seconds!</span></button>
-        <button type="button" class="gcard joy" onclick="startGame('joy')"><span class="big" aria-hidden="true">?</span><span class="tag">JOY</span><strong>Joy Quiz Bee</strong><span>Five Christmas trivia questions. Answer fast for bonus points!</span></button>
+        <button type="button" class="gcard hope featured" onclick="startGame('hope')"><span class="big" aria-hidden="true">🌟</span><span class="tag">HOPE</span><strong>Catch a Star</strong><span>Catch stars, dodge storms, and light up the parol in 45 seconds!</span></button>
+        <button type="button" class="gcard love" onclick="startGame('love')"><span class="big" aria-hidden="true">💞</span><span class="tag">LOVE</span><strong>Heart of Christmas</strong><span>Match pairs of Christmas symbols in 60 seconds!</span></button>
+        <button type="button" class="gcard joy" onclick="startGame('joy')"><span class="big" aria-hidden="true">🎶</span><span class="tag">JOY</span><strong>Joy Quiz Bee</strong><span>Five Christmas trivia questions. Answer fast for bonus points!</span></button>
       </div>
       <div class="grid" style="margin-top:4px">
-        <div class="gcard extra" onclick="go('tree')"><div class="big">♢</div><span class="tag">WISH TREE</span><h3>Christmas Tree of Wishes</h3><p>Pick an ornament, write your name and message, and hang it on the tree!</p></div>
-        <div class="gcard extra" onclick="go('board')"><div class="big">≡</div><span class="tag">RANKING</span><h3>Leaderboard</h3><p>Top 10 players of each game.</p></div>
+        <div class="gcard extra" onclick="go('tree')"><div class="big">🎄</div><span class="tag">WISH TREE</span><h3>Christmas Tree of Wishes</h3><p>Pick an ornament, write your name and message, and hang it on the tree!</p></div>
+        <div class="gcard extra" onclick="go('board')"><div class="big">🏆</div><span class="tag">RANKING</span><h3>Leaderboard</h3><p>Top 10 players of each game.</p></div>
       </div>
     </section>
 
     <!-- LOVE -->
     <section class="screen" id="love">
-      <h2>♡ Heart of Christmas</h2>
-      <div class="hud"><div>Time <span id="memTime">60</span>s</div><div> Pairs: <span id="memPairs">0</span>/8</div><div> Score: <span id="memScore">0</span></div></div>
+      <h2>💞 Heart of Christmas</h2>
+      <div class="hud"><div>⏱️ <span id="memTime">60</span>s</div><div>💖 Pairs: <span id="memPairs">0</span>/8</div><div>🎯 Score: <span id="memScore">0</span></div></div>
       <div id="memGrid"></div>
     </section>
 
     <!-- HOPE -->
     <section class="screen" id="hope">
-      <h2>✦ Catch a Star</h2>
-      <div class="hud"><div>Time <span id="catTime">45</span>s</div><div>☆ Score: <span id="catScore">0</span></div><div>♥ Lives: <span id="catLives">3</span></div></div>
+      <h2>🌟 Catch a Star</h2>
+      <div class="hud"><div>⏱️ <span id="catTime">45</span>s</div><div>⭐ Score: <span id="catScore">0</span></div><div>❤️ Lives: <span id="catLives">3</span></div></div>
       <div id="catchWrap">
         <canvas id="catchCanvas"></canvas>
         <div class="overlay" id="catchOverlay">
-          <div style="font-size:60px">▱</div>
+          <div style="font-size:60px">🧺</div>
           <div>Move your mouse / finger (or ← → keys) to catch the stars.</div>
-          <div>☆ +10 &nbsp; ✦ +30 &nbsp; ♥ +20 &nbsp; ϟ = lose a life</div>
+          <div>⭐ +10 &nbsp; 🌟 +30 &nbsp; ❤️ +20 &nbsp; ⛈️ = lose a life</div>
           <button class="btn" onclick="catchBegin()">START!</button>
         </div>
       </div>
@@ -59,8 +59,8 @@
 
     <!-- JOY -->
     <section class="screen" id="joy">
-      <h2>? Joy Quiz Bee</h2>
-      <div class="hud"><div> Score: <span id="qScore">0</span></div></div>
+      <h2>🎶 Joy Quiz Bee</h2>
+      <div class="hud"><div>🎯 Score: <span id="qScore">0</span></div></div>
       <div class="qbox">
         <div class="qnum" id="qNum"></div>
         <div class="timer"><div id="qTimer"></div></div>
@@ -86,7 +86,7 @@
 
     <!-- WHEEL -->
     <section class="screen" id="wheel">
-      <h2>◉ Prize Wheel</h2>
+      <h2>🎡 Prize Wheel</h2>
       <div id="wheelWrap"><div id="pointer"></div><canvas id="wheelCanvas"></canvas></div>
       <div id="prize" role="status"></div>
       <div class="row"><button class="btn" id="spinBtn" onclick="spin()">SPIN!</button><button class="btn sec" id="wheelNext" onclick="nextPlayer()">Next Player</button></div>
@@ -94,25 +94,25 @@
 
     <!-- CHRISTMAS TREE -->
     <section class="screen" id="tree">
-      <h2 id="treeTitle">♢ Christmas Tree of Wishes</h2>
+      <h2 id="treeTitle">🎄 Christmas Tree of Wishes</h2>
       <div class="tree-layout">
         <div class="tree-form">
           <label>1. Pick your ornament</label>
           <div class="designs" id="designPick"></div>
           <label>2. Pick a value</label>
           <div class="vals" id="valPick">
-            <button data-v="love" style="background:var(--love)">♡ Love</button>
-            <button data-v="hope" style="background:var(--hope);color:#222">✦ Hope</button>
-            <button data-v="joy" style="background:var(--joy)">? Joy</button>
+            <button data-v="love" style="background:var(--love)">💞 Love</button>
+            <button data-v="hope" style="background:var(--hope);color:#222">🌟 Hope</button>
+            <button data-v="joy" style="background:var(--joy)">🎶 Joy</button>
           </div>
           <label for="treeName">3. Your name</label>
           <input type="text" id="treeName" maxlength="24" placeholder="e.g. Juan, BSCS 3A">
           <label for="treeMsg">4. Your Christmas message / wish</label>
           <textarea id="treeMsg" maxlength="100" placeholder="e.g. Wishing everyone good health and a joyful Christmas!"></textarea>
           <div class="counter"><span id="msgCount">0</span>/100</div>
-          <button class="btn" onclick="hangOrnament()">♢ Hang it on the Tree!</button>
+          <button class="btn" onclick="hangOrnament()">🎄 Hang it on the Tree!</button>
           <div class="row" style="justify-content:space-between">
-            <button class="btn sec" style="font-size:15px;padding:8px 14px" onclick="toggleDisplay()">Display Mode</button>
+            <button class="btn sec" style="font-size:15px;padding:8px 14px" onclick="toggleDisplay()">📺 Display Mode</button>
             <button class="btn red" style="font-size:15px;padding:8px 14px" onclick="resetTree()">Reset</button>
           </div>
         </div>
@@ -126,7 +126,7 @@
 
     <!-- LEADERBOARD -->
     <section class="screen" id="board">
-      <h2>≡ Leaderboard</h2>
+      <h2>🏆 Leaderboard</h2>
       <div class="lbgrid" id="lbGrid"></div>
       <div class="row"><button class="btn sec" onclick="go('home')">Home</button><button class="btn red" onclick="resetBoard()">Reset</button></div>
     </section>

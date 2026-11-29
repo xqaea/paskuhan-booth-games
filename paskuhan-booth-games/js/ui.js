@@ -34,17 +34,17 @@ function finish(game, score) {
   const target = CONFIG.spinThreshold[game];
   round = {game, score, posted: false, spinAvailable: score >= target};
   go('result');
-  $('resTitle').textContent = GAME_INFO[game].name + ' – Finished! ';
+  $('resTitle').textContent = GAME_INFO[game].name + ' – Finished! 🎉';
   $('resScore').textContent = score;
   $('resRank').textContent = '';
   $('resMsg').textContent = GAME_INFO[game].msg;
   $('scoreForm').reset();
   $('scoreForm').hidden = false;
   $('resBtns').innerHTML = (round.spinAvailable
-    ? '<button class="btn" onclick="go(\'wheel\')"> Spin the Prize Wheel!</button>'
+    ? '<button class="btn" onclick="go(\'wheel\')">🎡 Spin the Prize Wheel!</button>'
     : `<div class="sub" style="width:100%">Prize spin target: ${target} points</div>`) +
     '<button class="btn" onclick="nextPlayer()">Next Player</button>' +
-    '<button class="btn sec" onclick="go(\'tree\')">♢ Hang a Wish</button>';
+    '<button class="btn sec" onclick="go(\'tree\')">🎄 Hang a Wish</button>';
 }
 
 $('scoreForm').addEventListener('submit', event => {
@@ -55,6 +55,6 @@ $('scoreForm').addEventListener('submit', event => {
   round.posted = true;
   $('scoreForm').hidden = true;
   $('resRank').textContent = rank
-    ? ` You're #${rank} on the leaderboard!`
+    ? `🏆 You're #${rank} on the leaderboard!`
     : 'Your score finished outside the top 10.';
 });

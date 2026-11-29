@@ -17,9 +17,9 @@ function saveScore(game,score,nickname){
   const i=lb[game].indexOf(entry); return i>=0 ? i+1 : 0;
 }
 function renderBoard(){
-  const lb=loadLB(), meta={love:['♡ Love – Heart of Christmas','var(--love)'],hope:['✦ Hope – Catch a Star','var(--hope)'],joy:['♫ Joy – Joy Quiz Bee','var(--joy)']};
+  const lb=loadLB(), meta={love:['💞 Love – Heart of Christmas','var(--love)'],hope:['🌟 Hope – Catch a Star','var(--hope)'],joy:['🎶 Joy – Joy Quiz Bee','var(--joy)']};
   $('lbGrid').innerHTML = Object.keys(meta).map(k=>`<div class="lb" style="border-color:${meta[k][1]}"><h3>${meta[k][0]}</h3>${
-    lb[k].length ? '<ol>'+lb[k].map((e,i)=>`<li><span>${['1.','2.','3.'][i]||''} ${esc(e.n)}</span><span>${e.s}</span></li>`).join('')+'</ol>' : '<p class="empty">No players yet…</p>'}</div>`).join('');
+    lb[k].length ? '<ol>'+lb[k].map((e,i)=>`<li><span>${['🥇','🥈','🥉'][i]||''} ${esc(e.n)}</span><span>${e.s}</span></li>`).join('')+'</ol>' : '<p class="empty">No players yet…</p>'}</div>`).join('');
 }
 function resetBoard(){ if(prompt('Type RESET to clear the leaderboard:')==='RESET'){ localStorage.removeItem(LB_KEY); localStorage.removeItem(QUICK_QUIZ_KEY); renderBoard(); toast('Leaderboard has been reset.'); } }
 
