@@ -1,13 +1,14 @@
 const $ = id => document.getElementById(id);
-let current = 'home', player = '', timers = [];
+let current = 'home', timers = [];
 function clearTimers(){ timers.forEach(t=>{clearInterval(t);clearTimeout(t)}); timers=[]; catchStop(); stopCycle(); }
 function go(id){
+  if (spinning || (id === 'wheel' && !round?.spinAvailable)) return;
   clearTimers(); current = id; $('toast').classList.remove('show');
   if(id!=='tree') document.body.classList.remove('display');
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active', s.id===id));
   if(id==='board') renderBoard();
-  if(id==='wheel') { drawWheel(); $('prize').textContent=''; }
-  if(id==='tree') { renderTree(); startCycle(); if(!$('treeName').value) $('treeName').value=$('playerName').value.trim(); }
+  if(id==='wheel') { drawWheel(); $('prize').textContent=''; $('spinBtn').disabled=false; }
+  if(id==='tree') { renderTree(); startCycle(); }
   Sound.sfx('click');
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(document.body.classList.contains('display')) toggleDisplay(); else go('home'); } });

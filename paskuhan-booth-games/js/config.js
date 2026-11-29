@@ -1,11 +1,11 @@
 /* ================== CONFIG (feel free to edit) ================== */
 const CONFIG = {
-  spinThreshold: { love: 900, hope: 400, joy: 900 },   // minimum score to spin the Prize Wheel
-  prizes: ['🍬 Candy','⭐ Sticker','🔁 Try Again','🍫 Chocolate'],
+  spinThreshold: { love: 900, hope: 400, joy: 500 },   // minimum score to spin the Prize Wheel
+  prizes: ['🍬 Candy','⭐ Sticker','🎁 Mini Eraser','🍫 Chocolate'],
   memorySeconds: 60,
   catchSeconds: 45,
-  quizQuestions: 10,
-  quizSeconds: 12,
+  quizQuestions: 5,
+  quizSeconds: 9,
   treeMax: 80,            // max ornaments shown on the tree
   displayCycleSeconds: 5, // Display Mode: seconds per message
   idleSeconds: 45,        // Attract Mode starts after this many idle seconds (0 = off)

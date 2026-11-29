@@ -11,24 +11,50 @@
 })();
 
 /* ---------- start / result ---------- */
-function startGame(g){
-  player = $('playerName').value.trim();
-  if(!player){ toast('Please type your name first! ✍️'); $('playerName').focus(); go('home'); return; }
-  go(g); Sound.sfx('start');
-  if(g==='love') memStart(); else if(g==='hope') catchReady(); else quizStart();
-}
-function finish(game,score){
-  clearTimers(); Sound.sfx('win');
-  const rank = saveScore(game,score);
-  go('result');
-  $('resTitle').textContent = GAME_INFO[game].name + ' – Finished! 🎉';
-  $('resName').textContent = player;
-  $('resScore').textContent = score;
-  $('resRank').innerHTML = rank ? `🏆 You are rank <b>#${rank}</b> on the leaderboard!` : 'Play again to make it to the Top 10!';
-  $('resMsg').textContent = GAME_INFO[game].msg;
-  const ok = score >= CONFIG.spinThreshold[game];
-  $('resBtns').innerHTML = (ok ? `<button class="btn" onclick="go('wheel')">🎡 Spin the Prize Wheel!</button>` :
-     `<div class="sub" style="width:100%">You need ${CONFIG.spinThreshold[game]} points to spin the Prize Wheel. So close! 💪</div>`) +
-     `<button class="btn sec" onclick="startGame('${game}')">Play Again</button><button class="btn sec" onclick="go('tree')">🎄 Hang a Wish</button><button class="btn sec" onclick="go('home')">Home</button>`;
+let round = null;
+
+function nextPlayer() {
+  if (spinning) return;
+  round = null;
+  go('home');
 }
 
+function startGame(game) {
+  if (spinning) return;
+  round = null;
+  go(game);
+  Sound.sfx('start');
+  if (game === 'love') memStart();
+  else if (game === 'hope') catchReady();
+  else quizStart();
+}
+
+function finish(game, score) {
+  Sound.sfx('win');
+  const target = CONFIG.spinThreshold[game];
+  round = {game, score, posted: false, spinAvailable: score >= target};
+  go('result');
+  $('resTitle').textContent = GAME_INFO[game].name + ' – Finished! 🎉';
+  $('resScore').textContent = score;
+  $('resRank').textContent = '';
+  $('resMsg').textContent = GAME_INFO[game].msg;
+  $('scoreForm').reset();
+  $('scoreForm').hidden = false;
+  $('resBtns').innerHTML = (round.spinAvailable
+    ? '<button class="btn" onclick="go(\'wheel\')">🎡 Spin the Prize Wheel!</button>'
+    : `<div class="sub" style="width:100%">Prize spin target: ${target} points</div>`) +
+    '<button class="btn" onclick="nextPlayer()">Next Player</button>' +
+    '<button class="btn sec" onclick="go(\'tree\')">🎄 Hang a Wish</button>';
+}
+
+$('scoreForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const nickname = $('scoreNickname').value.trim();
+  if (current !== 'result' || !round || round.posted || !nickname) return;
+  const rank = saveScore(round.game, round.score, nickname);
+  round.posted = true;
+  $('scoreForm').hidden = true;
+  $('resRank').textContent = rank
+    ? `🏆 You're #${rank} on the leaderboard!`
+    : 'Your score finished outside the top 10.';
+});

@@ -23,17 +23,13 @@
     <!-- HOME -->
     <section class="screen active" id="home">
       <h2>Merry Christmas, North Stars!</h2>
-      <p class="sub">Type your name, pick a game, and play for <b>Love</b>, <b>Hope</b> and <b>Joy</b>! Reach the target score to spin the Prize Wheel.</p>
-      <div class="name-row">
-        <input type="text" id="playerName" maxlength="20" placeholder="Your Name and Section">
-      </div>
+      <p class="sub">Pick a game. Beat its target to earn a prize spin.</p>
       <div class="grid">
-        <div class="gcard love" onclick="startGame('love')"><div class="big">💞</div><span class="tag">LOVE</span><h3>Heart of Christmas</h3><p>Match pairs of Christmas symbols in 60 seconds!</p></div>
-        <div class="gcard hope" onclick="startGame('hope')"><div class="big">🌟</div><span class="tag">HOPE</span><h3>Catch a Star</h3><p>Catch falling stars to light up the parol. Dodge the storms! ⛈️</p></div>
-        <div class="gcard joy" onclick="startGame('joy')"><div class="big">🎶</div><span class="tag">JOY</span><h3>Joy Quiz Bee</h3><p>10 Christmas trivia questions. Answer fast for bonus points!</p></div>
+        <button type="button" class="gcard hope featured" onclick="startGame('hope')"><span class="big" aria-hidden="true">🌟</span><span class="tag">HOPE</span><strong>Catch a Star</strong><span>Catch stars, dodge storms, and light up the parol in 45 seconds!</span></button>
+        <button type="button" class="gcard love" onclick="startGame('love')"><span class="big" aria-hidden="true">💞</span><span class="tag">LOVE</span><strong>Heart of Christmas</strong><span>Match pairs of Christmas symbols in 60 seconds!</span></button>
+        <button type="button" class="gcard joy" onclick="startGame('joy')"><span class="big" aria-hidden="true">🎶</span><span class="tag">JOY</span><strong>Joy Quiz Bee</strong><span>Five Christmas trivia questions. Answer fast for bonus points!</span></button>
       </div>
       <div class="grid" style="margin-top:4px">
-        <div class="gcard extra" onclick="go('wheel')"><div class="big">🎡</div><span class="tag">PRIZES</span><h3>Prize Wheel</h3><p>For winners who reach the target score.</p></div>
         <div class="gcard extra" onclick="go('tree')"><div class="big">🎄</div><span class="tag">WISH TREE</span><h3>Christmas Tree of Wishes</h3><p>Pick an ornament, write your name and message, and hang it on the tree!</p></div>
         <div class="gcard extra" onclick="go('board')"><div class="big">🏆</div><span class="tag">RANKING</span><h3>Leaderboard</h3><p>Top 10 players of each game.</p></div>
       </div>
@@ -77,9 +73,13 @@
     <!-- RESULT -->
     <section class="screen" id="result">
       <h2 id="resTitle">Game Over!</h2>
-      <div id="resName" class="sub"></div>
       <div class="result-big" id="resScore">0</div>
-      <div id="resRank" class="sub"></div>
+      <form id="scoreForm" class="row">
+        <label for="scoreNickname">Leaderboard nickname (optional)</label>
+        <input id="scoreNickname" maxlength="20" required>
+        <button type="submit" class="btn sec">Post Score</button>
+      </form>
+      <div id="resRank" class="sub" role="status"></div>
       <div class="msg" id="resMsg"></div>
       <div class="row" id="resBtns"></div>
     </section>
@@ -88,8 +88,8 @@
     <section class="screen" id="wheel">
       <h2>🎡 Prize Wheel</h2>
       <div id="wheelWrap"><div id="pointer"></div><canvas id="wheelCanvas"></canvas></div>
-      <div id="prize"></div>
-      <div class="row"><button class="btn" id="spinBtn" onclick="spin()">SPIN!</button><button class="btn sec" onclick="go('home')">Home</button></div>
+      <div id="prize" role="status"></div>
+      <div class="row"><button class="btn" id="spinBtn" onclick="spin()">SPIN!</button><button class="btn sec" id="wheelNext" onclick="nextPlayer()">Next Player</button></div>
     </section>
 
     <!-- CHRISTMAS TREE -->
@@ -133,7 +133,7 @@
   </main>
 </div>
 <div class="toast" id="toast"></div>
-<div id="attract"><div class="lights" id="attLights"></div><div class="brand">Association of Computing Students Booth · ONE PHINMA: LOVE, HOPE &amp; JOY</div><div id="attSlide"></div><div class="att-tap">TAP ANYWHERE TO PLAY!</div><div class="att-dots" id="attDots"></div></div>
+<div id="attract"><div class="lights" id="attLights"></div><div class="brand">Association of Computing Students Booth · ONE PHINMA: LOVE, HOPE &amp; JOY</div><div id="attSlide"></div><button type="button" class="att-tap">Tap to pick a game</button><div class="att-dots" id="attDots"></div></div>
 <div class="modal" id="ornModal" onclick="this.classList.remove('show')"><div class="box" id="ornBox"></div></div>
 
 <script src="js/config.js"></script>
