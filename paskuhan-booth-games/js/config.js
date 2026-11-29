@@ -8,7 +8,7 @@ const CONFIG = {
   quizSeconds: 9,
   treeMax: 80,            // max ornaments shown on the tree
   displayCycleSeconds: 5, // Display Mode: seconds per message
-  idleSeconds: 45,        // Attract Mode starts after this many idle seconds (0 = off)
+  idleSeconds: 30,        // Attract Mode starts after this many idle seconds (0 = off)
   attractSlideSeconds: 6, // Attract Mode: seconds per slide
 };
 // [emoji, label, message] — 8 random pairs are picked every round
