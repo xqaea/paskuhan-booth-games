@@ -18,7 +18,6 @@ main{flex:1;position:relative;overflow:auto}
 .screen.active{display:flex}
 h2{font-size:clamp(24px,4vw,44px)}
 .sub{opacity:.85;font-size:clamp(14px,1.8vw,20px);max-width:760px}
-.name-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 input[type=text]{font-size:20px;padding:12px 16px;border-radius:12px;border:2px solid var(--gold);background:#fff;color:#222;width:min(360px,80vw);text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;width:min(1100px,95vw)}
 .gcard{background:var(--card);border:2px solid rgba(255,255,255,.18);border-radius:20px;padding:22px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
@@ -159,3 +158,62 @@ body.display .caption{font-size:24px}
 .att-tree{position:relative;height:clamp(230px,50vh,540px);aspect-ratio:4/5;max-width:80vw}
 .att-tree svg{position:absolute;inset:0;width:100%;height:100%}
 .att-tree .orn{cursor:default;pointer-events:none}
+button.gcard {
+  color: inherit;
+  font: inherit;
+}
+button.gcard .big, button.gcard strong {
+  display: block;
+}
+button.gcard strong {
+  margin: 6px 0 2px;
+  font-size: 24px;
+}
+.gcard.featured {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 28px #ffd54f22;
+}
+#scoreForm { align-items: center; margin: 12px auto; }
+#scoreForm[hidden] { display: none; }
+.att-tap { border: 0; cursor: pointer; animation: none; }
+
+.att-demo {
+  position: relative;
+  overflow: hidden;
+  width: min(85vw, 480px);
+  height: clamp(100px, 26vh, 225px);
+  border: 2px solid #ffd54f88;
+  border-radius: 20px;
+  background: #170b24;
+  font-size: clamp(24px, 6vh, 48px);
+}
+.att-demo span { position: absolute; line-height: 1; }
+.demo-parol { top: 10%; right: 8%; animation: demoGlow 4s infinite; }
+.demo-star { left: 32%; animation: demoFall 4s linear infinite; }
+.demo-storm { left: 58%; animation: demoStorm 4s linear infinite; }
+.demo-basket { bottom: 5%; left: 58%; animation: demoCatch 4s ease-in-out infinite; }
+@keyframes demoFall {
+  0% { top: -30%; opacity: 1; }
+  36% { top: calc(95% - 1em); opacity: 1; }
+  37%, 100% { top: calc(95% - 1em); opacity: 0; }
+}
+@keyframes demoStorm {
+  0%, 35% { top: -35%; }
+  75%, 100% { top: 110%; }
+}
+@keyframes demoCatch {
+  0% { left: 58%; }
+  30%, 76% { left: 32%; }
+  100% { left: 58%; }
+}
+@keyframes demoGlow {
+  0%, 34% { opacity: .4; }
+  40%, 85% { opacity: 1; filter: drop-shadow(0 0 15px #ffd54f); }
+  100% { opacity: .4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .att-demo span, .att-tap { animation: none; }
+  .demo-star { top: 30%; }
+  .demo-storm { top: 35%; }
+  .demo-basket { left: 32%; }
+}

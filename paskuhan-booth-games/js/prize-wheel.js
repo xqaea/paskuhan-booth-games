@@ -13,12 +13,17 @@ function drawWheel(){
   x.beginPath(); x.arc(0,0,R*.13,0,7); x.fillStyle='#ffc107'; x.fill(); x.font=`${R*.14}px ${EMOJI_FONT}`; x.textAlign='center'; x.textBaseline='middle'; x.fillText('🎄',0,2);
 }
 function spin(){
-  if(spinning) return; spinning=true; $('spinBtn').disabled=true; $('prize').textContent='';
+  if (current !== 'wheel' || spinning || !round?.spinAvailable) return;
+  round.spinAvailable = false;
+  spinning = true;
+  $('spinBtn').disabled = true;
+  $('wheelNext').disabled = true;
+  $('prize').textContent = '';
   const start=wheelRot, delta=Math.PI*2*(5+Math.random()*3)+Math.random()*Math.PI*2, dur=5000, t0=performance.now(); let lastSeg=-1;
   const n=CONFIG.prizes.length, seg=Math.PI*2/n;
   const idxAt = rot => Math.floor((((-Math.PI/2-rot)%(Math.PI*2))+Math.PI*2)%(Math.PI*2)/seg);
   (function step(now){ const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,4); wheelRot=start+delta*e; drawWheel();
     const s=idxAt(wheelRot); if(s!==lastSeg){ lastSeg=s; Sound.sfx('tick'); }
-    if(p<1) requestAnimationFrame(step); else { spinning=false; $('spinBtn').disabled=false; const prize=CONFIG.prizes[idxAt(wheelRot)]; $('prize').textContent='🎉 '+prize+' 🎉'; Sound.sfx(prize.includes('Try Again')?'incorrect':'win'); } })(t0);
+    if(p<1) requestAnimationFrame(step); else { spinning=false; $('wheelNext').disabled=false; const prize=CONFIG.prizes[idxAt(wheelRot)]; $('prize').textContent='🎉 '+prize+' 🎉'; Sound.sfx('win'); } })(t0);
 }
 
