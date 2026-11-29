@@ -4,7 +4,7 @@ function memStart(){
   mem={first:null,lock:false,pairs:0,score:0,time:CONFIG.memorySeconds,set:shuffle([...LOVE_CARDS.keys()]).slice(0,8)};
   $('memTime').textContent=mem.time; $('memPairs').textContent=0; $('memScore').textContent=0;
   const deck=shuffle([...mem.set,...mem.set]);
-  $('memGrid').innerHTML = deck.map(k=>`<div class="mcard" data-k="${k}"><div class="inner"><div class="face back">♢</div><div class="face front">${LOVE_CARDS[k][0]}<small>${LOVE_CARDS[k][1]}</small></div></div></div>`).join('');
+  $('memGrid').innerHTML = deck.map(k=>`<div class="mcard" data-k="${k}"><div class="inner"><div class="face back">🎄</div><div class="face front">${LOVE_CARDS[k][0]}<small>${LOVE_CARDS[k][1]}</small></div></div></div>`).join('');
   $('memGrid').querySelectorAll('.mcard').forEach(c=>c.onclick=()=>memFlip(c));
   mem.iv=setInterval(()=>{ mem.time--; $('memTime').textContent=mem.time; if(mem.time<=10) Sound.sfx('tick'); if(mem.time<=0) finish('love',mem.score); },1000);
   timers.push(mem.iv);
