@@ -73,7 +73,21 @@ function showAttract(){
 }
 function hideAttract(){ if(!attOn) return; attOn=false; clearInterval(attIv); $('attSlide').replaceChildren(); $('attract').classList.remove('show'); go('home'); Sound.sfx('start'); resetIdle(); }
 function resetIdle(){ clearTimeout(idleT); if(CONFIG.idleSeconds>0) idleT=setTimeout(showAttract,CONFIG.idleSeconds*1000); }
-['pointerdown','pointermove','keydown','touchstart','wheel','input'].forEach(ev=>addEventListener(ev,()=>{ if(!attOn) resetIdle(); },{passive:true,capture:true}));
+const activityOptions = {passive: true, capture: true};
+for (const event of ['pointerdown', 'keydown', 'touchstart', 'wheel', 'input']) {
+  addEventListener(event, () => {
+    if (!attOn) resetIdle();
+  }, activityOptions);
+}
+let idlePointer;
+addEventListener('pointermove', event => {
+  if (attOn) return;
+  const {clientX: x, clientY: y} = event;
+  // Ignore stationary pointer events and small touchpad or touchscreen jitter.
+  if (idlePointer && Math.hypot(x - idlePointer.x, y - idlePointer.y) < 8) return;
+  idlePointer = {x, y};
+  resetIdle();
+}, activityOptions);
 $('attract').addEventListener('click',e=>{ e.stopPropagation(); hideAttract(); });
 addEventListener('keydown',event=>{ if(attOn && (event.key==='Enter' || event.key===' ')){ event.preventDefault(); hideAttract(); } });
 $('attLights').innerHTML=$('lights').innerHTML;
