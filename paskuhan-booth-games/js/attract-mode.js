@@ -46,12 +46,32 @@ function showAttract(){
   round = null;
   const slides=attractSlides(); attI=-1;
   $('attDots').innerHTML=slides.map(()=>'<i></i>').join('');
-  const next=()=>{ attI=(attI+1)%slides.length; const el=$('attSlide'); el.classList.remove('in'); void el.offsetWidth; el.innerHTML=slides[attI]; el.classList.add('in'); [...$('attDots').children].forEach((d,i)=>d.classList.toggle('on',i===attI)); };
-  next(); attIv=setInterval(next,CONFIG.attractSlideSeconds*1000);
+  const stage = $('attSlide');
+  stage.replaceChildren();
+  const next = () => {
+    attI = (attI + 1) % slides.length;
+    const outgoing = stage.lastElementChild;
+    const incoming = document.createElement('div');
+    incoming.className = 'att-frame';
+    incoming.innerHTML = slides[attI];
+    if (outgoing && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      outgoing.setAttribute('aria-hidden', 'true');
+      stage.append(incoming);
+      const timing = {duration: 420, easing: 'ease-in-out'};
+      incoming.animate([{opacity: 0}, {opacity: 1}], timing);
+      const fadeOut = outgoing.animate([{opacity: 1}, {opacity: 0}], timing);
+      fadeOut.onfinish = () => outgoing.remove();
+    } else {
+      stage.replaceChildren(incoming);
+    }
+    [...$('attDots').children].forEach((dot, i) => dot.classList.toggle('on', i === attI));
+  };
   $('attract').classList.add('show');
+  next();
+  attIv = setInterval(next, CONFIG.attractSlideSeconds * 1000);
   $('attract').querySelector('button').focus();
 }
-function hideAttract(){ if(!attOn) return; attOn=false; clearInterval(attIv); $('attract').classList.remove('show'); go('home'); Sound.sfx('start'); resetIdle(); }
+function hideAttract(){ if(!attOn) return; attOn=false; clearInterval(attIv); $('attSlide').replaceChildren(); $('attract').classList.remove('show'); go('home'); Sound.sfx('start'); resetIdle(); }
 function resetIdle(){ clearTimeout(idleT); if(CONFIG.idleSeconds>0) idleT=setTimeout(showAttract,CONFIG.idleSeconds*1000); }
 ['pointerdown','pointermove','keydown','touchstart','wheel','input'].forEach(ev=>addEventListener(ev,()=>{ if(!attOn) resetIdle(); },{passive:true,capture:true}));
 $('attract').addEventListener('click',e=>{ e.stopPropagation(); hideAttract(); });
