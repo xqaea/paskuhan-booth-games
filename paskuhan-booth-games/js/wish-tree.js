@@ -1,6 +1,6 @@
 /* ---------- Christmas Tree of Wishes ---------- */
 const TREE_KEY='paskuhan_tree_v1';
-const VAL_COLOR={love:'#e91e63',hope:'#ffb300',joy:'#43a047'}, VAL_NAME={love:'💞 Love',hope:'🌟 Hope',joy:'🎶 Joy'};
+const VAL_COLOR={love:'#e91e63',hope:'#ffb300',joy:'#43a047'}, VAL_NAME={love:'💞 Love',hope:'✦ Hope',joy:'♫ Joy'};
 let treeDesign=ORNAMENTS[0], treeVal='love', cycleIv=null, cycleI=0;
 const ornHTML = d => d.startsWith('ball:') ? `<div class="ball ${d.slice(5)}"></div>` : d;
 // fixed ornament slots inside the tree triangle (percent of box)
@@ -35,8 +35,8 @@ function renderTree(newIdx=-1){
   $('treeBox').innerHTML = TREE_SVG + list.map((o,i)=>{ const s=SLOTS[i]; return `<div class="orn ring-${o.v}${i===newIdx?' new':''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%" title="${esc(o.n)}">${ornHTML(o.d)}</div>`; }).join('');
   $('treeBox').querySelectorAll('.orn').forEach(el=>el.onclick=e=>{ e.stopPropagation(); showOrn(list[+el.dataset.i]); });
   const total=treeList().length;
-  $('treeStats').textContent = total ? `✨ ${total} wish${total>1?'es':''} on our tree` : '';
-  if(!total) $('treeCaption').innerHTML='🎄 Our tree is waiting for its first ornament. Be the first to hang your wish!';
+  $('treeStats').textContent = total ? `✷ ${total} wish${total>1?'es':''} on our tree` : '';
+  if(!total) $('treeCaption').innerHTML='♢ Our tree is waiting for its first ornament. Be the first to hang your wish!';
   else if(newIdx<0) caption(list.length-1);
 }
 function caption(i){
@@ -52,7 +52,7 @@ function hangOrnament(){
   const list=treeList(); list.push({n,m,d:treeDesign,v:treeVal,t:Date.now()}); store.set(TREE_KEY,list);
   $('treeMsg').value=''; $('msgCount').textContent=0;
   const shown=Math.min(list.length,SLOTS.length)-1; renderTree(shown); caption(shown); cycleI=shown;
-  Sound.sfx('hang'); toast('Your ornament is on the tree! 🎄 Merry Christmas!',2500);
+  Sound.sfx('hang'); toast('Your ornament is on the tree! ♢ Merry Christmas!',2500);
   stopCycle(); setTimeout(startCycle,4000);
 }
 function startCycle(){ stopCycle(); cycleIv=setInterval(()=>{ const len=Math.min(treeList().length,SLOTS.length); if(!len) return; cycleI=(cycleI+1)%len; caption(cycleI); },CONFIG.displayCycleSeconds*1000); }

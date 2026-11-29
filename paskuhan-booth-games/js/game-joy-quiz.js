@@ -23,7 +23,7 @@ function quizAnswer(btn,ok,correct,fact){
   const left=Math.max(0,CONFIG.quizSeconds-(performance.now()-qz.t0)/1000);
   document.querySelectorAll('.choice').forEach(b=>{ b.disabled=true; if(b.textContent===correct) b.classList.add('right'); });
   if(ok){ const pts=100+Math.round(left*10); qz.score+=pts; $('qScore').textContent=qz.score; Sound.sfx('correct'); $('qFact').textContent=`Correct! +${pts} · ${fact}`; }
-  else { if(btn) btn.classList.add('wrong'); Sound.sfx('incorrect'); $('qFact').textContent=(btn?'❌ Wrong! ':'⏰ Time\'s up! ')+fact; }
+  else { if(btn) btn.classList.add('wrong'); Sound.sfx('incorrect'); $('qFact').textContent=(btn?' Wrong! ':' Time\'s up! ')+fact; }
   timers.push(setTimeout(()=>{ qz.i++; if(qz.i<qz.list.length) quizShow(); else finish('joy',qz.score); },2000));
 }
 
