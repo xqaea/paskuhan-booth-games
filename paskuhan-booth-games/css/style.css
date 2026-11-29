@@ -130,8 +130,8 @@ body.display .caption{font-size:24px}
 #attract.show{display:flex;animation:attFade .6s}
 #attract .brand{position:absolute;top:22px;left:0;right:0;font-weight:800;font-size:clamp(15px,2vw,24px);color:#ffe082;letter-spacing:1px}
 #attLights{position:absolute;top:0;left:0;right:0}
-#attSlide{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:min(1050px,94vw)}
-#attSlide.in{animation:attIn .7s ease}
+#attSlide{display:grid;place-items:center;width:min(1050px,94vw)}
+.att-frame{grid-area:1/1;min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .att-big{font-size:clamp(80px,17vh,170px);line-height:1;animation:attFloat 3s ease-in-out infinite;filter:drop-shadow(0 0 30px #ffd54f88)}
 .att-h{font-size:clamp(32px,6vw,76px);font-weight:900;line-height:1.1;text-shadow:0 4px 0 #8e0000,0 0 30px #ff525288}
 .att-p{font-size:clamp(17px,2.5vw,30px);opacity:.92;max-width:900px}
@@ -150,7 +150,6 @@ body.display .caption{font-size:24px}
 .att-prizes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px}
 .att-prizes span{background:#ffffff1f;border:1px solid #fff4;padding:8px 18px;border-radius:99px;font-size:clamp(16px,2vw,24px)}
 @keyframes attFade{from{opacity:0}}
-@keyframes attIn{from{opacity:0;transform:translateY(30px) scale(.96)}}
 @keyframes attFloat{50%{transform:translateY(-14px) rotate(-4deg)}}
 @keyframes attSwing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 @keyframes attPulse{0%{box-shadow:0 0 0 0 #ffc107aa;transform:scale(1)}50%{transform:scale(1.06)}70%{box-shadow:0 0 0 24px #ffc10700}100%{box-shadow:0 0 0 0 #ffc10700;transform:scale(1)}}
@@ -212,8 +211,17 @@ button.gcard strong {
   100% { opacity: .4; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .att-demo span, .att-tap { animation: none; }
+  #attract.show, .att-big, .att-orn, .att-demo span { animation: none; }
   .demo-star { top: 30%; }
   .demo-storm { top: 35%; }
   .demo-basket { left: 32%; }
+}
+
+.header-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.department-seal { display: block; width: clamp(30px, 5vw, 54px); height: auto; flex: none; }
+.college-seal { display: block; width: clamp(76px, 13vh, 126px); height: auto; }
+@media (max-width: 480px) {
+  header { padding-inline: 8px; gap: 6px; }
+  .header-brand, header .tools { gap: 5px; }
+  .icon-btn { padding-inline: 6px; }
 }
