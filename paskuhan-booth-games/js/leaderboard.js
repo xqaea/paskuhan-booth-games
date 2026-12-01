@@ -1,10 +1,15 @@
 /* ---------- leaderboard ---------- */
 const LB_KEY='paskuhan_lb_v1';
 const QUICK_QUIZ_KEY = 'paskuhan_quick_quiz_lb_v1';
-const loadLB = () => ({
-  ...store.get(LB_KEY, {love:[], hope:[]}),
-  joy: store.get(QUICK_QUIZ_KEY, []),
-});
+function loadLB() {
+  const saved = store.get(LB_KEY, {});
+  const quickQuizScores = store.get(QUICK_QUIZ_KEY, []);
+  return {
+    love: Array.isArray(saved.love) ? saved.love : [],
+    hope: Array.isArray(saved.hope) ? saved.hope : [],
+    joy: Array.isArray(quickQuizScores) ? quickQuizScores : [],
+  };
+}
 function saveScore(game,score,nickname){
   const lb=loadLB(); const entry={n:nickname,s:score,t:Date.now()};
   lb[game].push(entry); lb[game].sort((a,b)=>b.s-a.s||a.t-b.t); lb[game]=lb[game].slice(0,10);
