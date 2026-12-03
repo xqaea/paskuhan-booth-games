@@ -37,7 +37,6 @@
         <div class="gcard extra" onclick="go('tree')"><div class="big">🎄</div><span class="tag">WISH TREE</span><h3>Christmas Tree of Wishes</h3><p>Pick an ornament, write your name and message, and hang it on the tree!</p></div>
         <div class="gcard extra" onclick="go('board')"><div class="big">🏆</div><span class="tag">RANKING</span><h3>Leaderboard</h3><p>Top 10 players of each game.</p></div>
       </div>
-      <button type="button" class="btn sec" onclick="go('prizeSettings')">Prize settings</button>
     </section>
 
     <!-- LOVE -->
@@ -153,7 +152,7 @@
   </main>
 </div>
 <div class="toast" id="toast"></div>
-<div id="attract"><div class="lights" id="attLights"></div><div class="brand">Association of Computing Students Booth · ONE PHINMA: LOVE, HOPE &amp; JOY</div><div id="attSlide"></div><button type="button" class="att-tap">Tap to pick a game</button><div class="att-dots" id="attDots"></div></div>
+<div id="attract"><div id="attGlyphs" aria-hidden="true"></div><div class="lights" id="attLights"></div><div class="brand">Association of Computing Students Booth · ONE PHINMA: LOVE, HOPE &amp; JOY</div><div id="attSlide"></div><button type="button" class="att-tap">Tap to pick a game</button><div class="att-dots" id="attDots"></div></div>
 <div class="modal" id="ornModal" onclick="this.classList.remove('show')"><div class="box" id="ornBox"></div></div>
 
 <script src="js/config.js"></script>

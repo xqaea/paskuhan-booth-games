@@ -232,3 +232,23 @@ button.gcard strong {
 .prize-row input { display: block; width: 100%; min-width: 0; min-height: 40px; margin-top: 4px; padding: 6px 8px; font-size: 16px; text-align: left; border-radius: 8px; }
 .prize-row button { padding: 8px; font-size: 14px; min-height: 40px; }
 #prizeSettingsStatus { margin: 12px 0; color: var(--gold); }
+
+#attGlyphs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#attGlyphs span {
+  position: absolute;
+  bottom: -60px;
+  color: #ffe08245;
+  animation: attract-float-up linear infinite;
+}
+#attSlide { position: relative; }
+.att-tap { animation: attract-pulse .8s ease-in-out infinite alternate; }
+@keyframes attract-float-up {
+  to { transform: translateY(-120vh) rotate(20deg); }
+}
+@keyframes attract-pulse {
+  to { transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #attGlyphs { display: none; }
+  .att-tap { animation: none; }
+}

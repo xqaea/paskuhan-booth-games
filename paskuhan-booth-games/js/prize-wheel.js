@@ -166,3 +166,12 @@ $('prizeForm').addEventListener('submit', event => {
   const saved = JSON.stringify(loadPrizes()) === JSON.stringify(prizes);
   $('prizeSettingsStatus').textContent = saved ? 'Prize settings saved.' : 'Could not save prize settings in this browser.';
 });
+
+
+addEventListener('keydown', event => {
+  if (event.code !== 'KeyP' || !event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  if (current !== 'home' || attOn || spinning) return;
+  event.preventDefault();
+  go('prizeSettings');
+  $('prizeRows').querySelector('input').focus();
+});

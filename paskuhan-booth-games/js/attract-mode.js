@@ -42,11 +42,15 @@ function attractSlides(){
 function showAttract(){
   if(attOn) return;
   const playing=['love','hope','joy'].includes(current)&&(timers.length||cat.running);
-  if(playing||spinning||document.body.classList.contains('display')) return resetIdle();
+  if(playing||spinning||current==='prizeSettings'||document.body.classList.contains('display')) return resetIdle();
   attOn=true; clearTimers(); $('ornModal').classList.remove('show'); document.activeElement?.blur?.();
   round = null;
   const slides=attractSlides(); attI=-1;
   $('attDots').innerHTML=slides.map(()=>'<i></i>').join('');
+  const glyphs = ['✦', '❄', '✧', '❅'];
+  $('attGlyphs').innerHTML = Array.from({length: 24}, (_, index) =>
+    `<span style="left:${Math.random() * 100}%; animation-duration:${8 + Math.random() * 10}s; animation-delay:-${Math.random() * 15}s; font-size:${18 + Math.random() * 30}px">${glyphs[index % glyphs.length]}</span>`
+  ).join('');
   const stage = $('attSlide');
   stage.replaceChildren();
   const next = () => {
@@ -55,13 +59,14 @@ function showAttract(){
     const incoming = document.createElement('div');
     incoming.className = 'att-frame';
     incoming.innerHTML = slides[attI];
-    if (outgoing && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      outgoing.setAttribute('aria-hidden', 'true');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       stage.append(incoming);
-      const timing = {duration: 420, easing: 'ease-in-out'};
-      incoming.animate([{opacity: 0}, {opacity: 1}], timing);
-      const fadeOut = outgoing.animate([{opacity: 1}, {opacity: 0}], timing);
-      fadeOut.onfinish = () => outgoing.remove();
+      const timing = {duration: 700, easing: 'ease'};
+      incoming.animate([{opacity: 0, transform: 'scale(.92)'}, {opacity: 1, transform: 'none'}], timing);
+      if (outgoing) {
+        outgoing.setAttribute('aria-hidden', 'true');
+        outgoing.animate([{opacity: 1}, {opacity: 0}], timing).onfinish = () => outgoing.remove();
+      }
     } else {
       stage.replaceChildren(incoming);
     }
@@ -72,7 +77,7 @@ function showAttract(){
   attIv = setInterval(next, CONFIG.attractSlideSeconds * 1000);
   $('attract').querySelector('button').focus();
 }
-function hideAttract(){ if(!attOn) return; attOn=false; clearInterval(attIv); $('attSlide').replaceChildren(); $('attract').classList.remove('show'); go('home'); Sound.sfx('start'); resetIdle(); }
+function hideAttract(){ if(!attOn) return; attOn=false; clearInterval(attIv); $('attSlide').replaceChildren(); $('attGlyphs').replaceChildren(); $('attract').classList.remove('show'); go('home'); Sound.sfx('start'); resetIdle(); }
 function resetIdle(){ clearTimeout(idleT); if(CONFIG.idleSeconds>0) idleT=setTimeout(showAttract,CONFIG.idleSeconds*1000); }
 const activityOptions = {passive: true, capture: true};
 for (const event of ['pointerdown', 'keydown', 'touchstart', 'wheel', 'input']) {
