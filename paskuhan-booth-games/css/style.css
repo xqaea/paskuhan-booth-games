@@ -222,3 +222,13 @@ button.gcard strong {
   .header-brand, header .tools { gap: 5px; }
   .icon-btn { padding-inline: 6px; }
 }
+
+#wheelOdds { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; max-width: 740px; }
+#wheelOdds li { display: flex; align-items: center; gap: 8px; padding: 5px 10px; background: #0005; border-radius: 8px; overflow-wrap: anywhere; }
+.prize-swatch { width: 14px; height: 14px; border: 1px solid #fff9; border-radius: 3px; flex: none; }
+#prizeForm { width: min(100%, 660px); }
+#prizeRows { display: grid; gap: 10px; }
+.prize-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(68px, .28fr) auto; align-items: end; gap: 8px; text-align: left; }
+.prize-row input { display: block; width: 100%; min-width: 0; min-height: 40px; margin-top: 4px; padding: 6px 8px; font-size: 16px; text-align: left; border-radius: 8px; }
+.prize-row button { padding: 8px; font-size: 14px; min-height: 40px; }
+#prizeSettingsStatus { margin: 12px 0; color: var(--gold); }

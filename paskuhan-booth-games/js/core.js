@@ -7,7 +7,8 @@ function go(id){
   if(id!=='tree') document.body.classList.remove('display');
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active', s.id===id));
   if(id==='board') renderBoard();
-  if(id==='wheel') { drawWheel(); $('prize').textContent=''; $('spinBtn').disabled=false; }
+  if(id==='prizeSettings') renderPrizeSettings();
+  if(id==='wheel') { renderWheelOdds(); drawWheel(); $('prize').textContent=''; $('spinBtn').disabled=false; }
   if(id==='tree') { renderTree(); startCycle(); }
   Sound.sfx('click');
 }

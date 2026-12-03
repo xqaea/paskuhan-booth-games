@@ -27,6 +27,7 @@ function attractSlides(){
     demo,
     `<div class="att-big">🎄</div><div class="att-h">Paskuhan Booth Games</div><div class="att-p">One PHINMA: <b style="color:#ff80ab">Love</b>, <b style="color:#ffd54f">Hope</b> &amp; <b style="color:#69f0ae">Joy</b><br>Play, win prizes, and share the Christmas spirit! 🎁</div>`,
     games[0], games[1],
+    `<div class="att-big" aria-hidden="true">📝</div><div class="att-h">Make a Wish. Make Someone’s Christmas.</div><div class="att-p">Grab a memo pad and write a wish, a thank-you, or a Christmas message. Post your note on the <b>ACS and CHTM Christmas Wish Board</b> for everyone to read!</div>`,
     treeSlide(),
   ];
   if(wishes[0]) s.push(wish(wishes[0]));
@@ -34,7 +35,7 @@ function attractSlides(){
     ? `<div class="att-h">🏆 Top Players</div><div class="att-lb">${Object.keys(meta).map(k=>`<div style="border-color:${meta[k][1]}"><b>${meta[k][0]}</b>${lb[k].length?'<ol>'+lb[k].slice(0,3).map((e,i)=>`<li><span>${['🥇','🥈','🥉'][i]} ${esc(e.n)}</span><span>${e.s}</span></li>`).join('')+'</ol>':'<p style="opacity:.6;margin-top:8px">Be the first!</p>'}</div>`).join('')}</div><div class="att-p">Beat a top score! 💪</div>`
     : `<div class="att-big">🏆</div><div class="att-h">The Leaderboard is Empty!</div><div class="att-p">Be the first name on the board. 💪</div>`);
   if(wishes[1]) s.push(wish(wishes[1]));
-  s.push(`<div class="att-big">🎡</div><div class="att-h">Win Prizes!</div><div class="att-prizes">${[...new Set(CONFIG.prizes.filter(p=>!/try again/i.test(p)))].map(p=>`<span>${esc(p)}</span>`).join('')}</div><div class="att-p">Reach the target score to spin the Prize Wheel.</div>`);
+  s.push(`<div class="att-big">🎡</div><div class="att-h">Win Prizes!</div><div class="att-prizes">${loadPrizes().map(prize=>`<span>${esc(prize.name)}</span>`).join('')}</div><div class="att-p">Reach the target score to spin the Prize Wheel.</div>`);
   if(wishes[2]) s.push(wish(wishes[2]));
   return s;
 }

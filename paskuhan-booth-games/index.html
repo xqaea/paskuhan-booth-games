@@ -37,6 +37,7 @@
         <div class="gcard extra" onclick="go('tree')"><div class="big">🎄</div><span class="tag">WISH TREE</span><h3>Christmas Tree of Wishes</h3><p>Pick an ornament, write your name and message, and hang it on the tree!</p></div>
         <div class="gcard extra" onclick="go('board')"><div class="big">🏆</div><span class="tag">RANKING</span><h3>Leaderboard</h3><p>Top 10 players of each game.</p></div>
       </div>
+      <button type="button" class="btn sec" onclick="go('prizeSettings')">Prize settings</button>
     </section>
 
     <!-- LOVE -->
@@ -92,8 +93,23 @@
     <section class="screen" id="wheel">
       <h2>🎡 Prize Wheel</h2>
       <div id="wheelWrap"><div id="pointer"></div><canvas id="wheelCanvas"></canvas></div>
+      <ul id="wheelOdds" aria-label="Prize chances"></ul>
       <div id="prize" role="status"></div>
       <div class="row"><button class="btn" id="spinBtn" onclick="spin()">SPIN!</button><button class="btn sec" id="wheelNext" onclick="nextPlayer()">Next Player</button></div>
+    </section>
+
+    <section class="screen" id="prizeSettings">
+      <h2>Prize Settings</h2>
+      <p class="sub">List the prizes you have on hand. Higher weights give prizes bigger slices and better odds. Equal weights give equal odds.</p>
+      <form id="prizeForm">
+        <div id="prizeRows"></div>
+        <p id="prizeSettingsStatus" role="status"></p>
+        <div class="row">
+          <button type="button" class="btn sec" id="addPrize">Add prize</button>
+          <button type="submit" class="btn">Save prizes</button>
+          <button type="button" class="btn sec" onclick="go('home')">Home</button>
+        </div>
+      </form>
     </section>
 
     <!-- CHRISTMAS TREE -->

@@ -1,29 +1,168 @@
 /* ---------- Prize wheel ---------- */
-let wheelRot=0, spinning=false;
-const WCOL=['#c62828','#2e7d32','#f9a825','#1565c0','#ad1457','#00838f','#ef6c00','#6a1b9a'];
-function drawWheel(){
-  const c=$('wheelCanvas'), r=c.getBoundingClientRect(), d=devicePixelRatio||1; if(!r.width) return;
-  c.width=r.width*d; c.height=r.height*d; const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0);
-  const R=r.width/2, n=CONFIG.prizes.length, seg=Math.PI*2/n;
-  x.translate(R,R);
-  for(let i=0;i<n;i++){ const a=wheelRot+i*seg;
-    x.beginPath(); x.moveTo(0,0); x.arc(0,0,R-6,a,a+seg); x.closePath(); x.fillStyle=WCOL[i%WCOL.length]; x.fill(); x.strokeStyle='#fff'; x.lineWidth=3; x.stroke();
-    x.save(); x.rotate(a+seg/2); x.fillStyle='#fff'; x.font=`bold ${Math.max(12,R/11)}px sans-serif`; x.textAlign='right'; x.textBaseline='middle'; x.fillText(CONFIG.prizes[i],R-20,0); x.restore(); }
-  x.beginPath(); x.arc(0,0,R-4,0,7); x.strokeStyle='#ffc107'; x.lineWidth=8; x.stroke();
-  x.beginPath(); x.arc(0,0,R*.13,0,7); x.fillStyle='#ffc107'; x.fill(); x.font=`${R*.14}px ${EMOJI_FONT}`; x.textAlign='center'; x.textBaseline='middle'; x.fillText('🎄',0,2);
+const PRIZE_KEY = 'paskuhan_prizes_v1';
+const MAX_PRIZES = 8;
+const TURN = Math.PI * 2;
+const POINTER_ANGLE = -Math.PI / 2;
+const WCOL = ['#c62828','#2e7d32','#ab6810','#1565c0','#ad1457','#00838f','#ac4b05','#6a1b9a'];
+let wheelRot = 0;
+let spinning = false;
+let displayedSlices = [];
+
+function loadPrizes() {
+  const saved = store.get(PRIZE_KEY, []);
+  if (Array.isArray(saved) && saved.length && saved.length <= MAX_PRIZES &&
+      saved.every(p => p && typeof p.name === 'string' && p.name.trim() &&
+        Number.isInteger(p.weight) && p.weight >= 1 && p.weight <= 10000)) return saved;
+  return CONFIG.prizes.map(name => ({name, weight: 1}));
 }
-function spin(){
+
+function wheelSlices(prizes) {
+  const total = prizes.reduce((sum, prize) => sum + prize.weight, 0);
+  let cumulative = 0;
+  return prizes.map(prize => {
+    const start = cumulative / total * TURN;
+    cumulative += prize.weight;
+    return {...prize, start, end: cumulative / total * TURN, chance: prize.weight / total};
+  });
+}
+
+function renderWheelOdds() {
+  displayedSlices = wheelSlices(loadPrizes());
+  $('wheelOdds').innerHTML = displayedSlices.map((slice, index) => {
+    const percent = slice.chance * 100;
+    const label = percent < .01 ? '&lt;0.01' : Number(percent.toFixed(2));
+    return `<li><span class="prize-swatch" style="background:${WCOL[index]}" aria-hidden="true"></span>${esc(slice.name)} <strong>${label}%</strong></li>`;
+  }).join('');
+}
+
+function drawWheel() {
+  const canvas = $('wheelCanvas');
+  const {width, height} = canvas.getBoundingClientRect();
+  if (!width) return;
+  const d = devicePixelRatio || 1;
+  canvas.width = width * d;
+  canvas.height = height * d;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  const radius = width / 2;
+  ctx.translate(radius, radius);
+  displayedSlices.forEach((slice, index) => {
+    const start = wheelRot + slice.start;
+    const end = wheelRot + slice.end;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, radius - 6, start, end);
+    ctx.closePath();
+    ctx.fillStyle = WCOL[index];
+    ctx.fill();
+    // Keep the full prize name in the legend when the slice is too narrow.
+    if (slice.chance < .03) return;
+    ctx.save();
+    ctx.rotate((start + end) / 2);
+    ctx.fillStyle = '#fff';
+    ctx.font = `bold ${Math.max(10, Math.min(radius / 11, radius * slice.chance * 3))}px sans-serif`;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(slice.name, radius - 14, 0, radius * .72);
+    ctx.restore();
+  });
+  ctx.beginPath();
+  ctx.arc(0, 0, radius - 4, 0, TURN);
+  ctx.strokeStyle = '#ffc107';
+  ctx.lineWidth = 8;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, 0, radius * .13, 0, TURN);
+  ctx.fillStyle = '#ffc107';
+  ctx.fill();
+  ctx.font = `${radius * .14}px ${EMOJI_FONT}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('🎄', 0, 2);
+}
+
+const normalizeAngle = angle => ((angle % TURN) + TURN) % TURN;
+
+function spin() {
   if (current !== 'wheel' || spinning || !round?.spinAvailable) return;
   round.spinAvailable = false;
   spinning = true;
   $('spinBtn').disabled = true;
   $('wheelNext').disabled = true;
   $('prize').textContent = '';
-  const start=wheelRot, delta=Math.PI*2*(5+Math.random()*3)+Math.random()*Math.PI*2, dur=5000, t0=performance.now(); let lastSeg=-1;
-  const n=CONFIG.prizes.length, seg=Math.PI*2/n;
-  const idxAt = rot => Math.floor((((-Math.PI/2-rot)%(Math.PI*2))+Math.PI*2)%(Math.PI*2)/seg);
-  (function step(now){ const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,4); wheelRot=start+delta*e; drawWheel();
-    const s=idxAt(wheelRot); if(s!==lastSeg){ lastSeg=s; Sound.sfx('tick'); }
-    if(p<1) requestAnimationFrame(step); else { spinning=false; $('wheelNext').disabled=false; const prize=CONFIG.prizes[idxAt(wheelRot)]; $('prize').textContent='🎉 '+prize+' 🎉'; Sound.sfx('win'); } })(t0);
+  const slices = displayedSlices;
+  // A uniformly sampled angle lands in each slice in proportion to its width.
+  const target = Math.random() * TURN;
+  const winner = slices.find(slice => target < slice.end);
+  const start = wheelRot;
+  const delta = 5 * TURN + normalizeAngle(POINTER_ANGLE - target - start);
+  const startTime = performance.now();
+  let lastSlice;
+  requestAnimationFrame(function step(now) {
+    const progress = Math.min(1, (now - startTime) / 5000);
+    wheelRot = start + delta * (1 - (1 - progress) ** 4);
+    drawWheel();
+    const angle = normalizeAngle(POINTER_ANGLE - wheelRot);
+    const slice = slices.find(item => angle < item.end);
+    if (slice !== lastSlice) {
+      lastSlice = slice;
+      Sound.sfx('tick');
+    }
+    if (progress < 1) {
+      requestAnimationFrame(step);
+      return;
+    }
+    wheelRot = normalizeAngle(wheelRot);
+    spinning = false;
+    $('wheelNext').disabled = false;
+    $('prize').textContent = `🎉 ${winner.name} 🎉`;
+    Sound.sfx('win');
+  });
 }
 
+function addPrizeRow(name = '', weight = 1) {
+  const row = document.createElement('div');
+  row.className = 'prize-row';
+  row.innerHTML = '<label>Prize name <input type="text" class="prize-name" required maxlength="40"></label>' +
+    '<label>Weight <input type="number" class="prize-weight" required min="1" max="10000" step="1"></label>' +
+    '<button type="button" class="btn sec">Remove</button>';
+  row.querySelector('.prize-name').value = name;
+  row.querySelector('.prize-weight').value = weight;
+  row.querySelector('button').addEventListener('click', () => {
+    if ($('prizeRows').children.length === 1) {
+      $('prizeSettingsStatus').textContent = 'Keep at least one available prize.';
+      return;
+    }
+    row.remove();
+    $('addPrize').disabled = false;
+    $('prizeSettingsStatus').textContent = '';
+  });
+  $('prizeRows').append(row);
+  $('addPrize').disabled = $('prizeRows').children.length >= MAX_PRIZES;
+}
+
+function renderPrizeSettings() {
+  $('prizeRows').replaceChildren();
+  $('prizeSettingsStatus').textContent = '';
+  loadPrizes().forEach(prize => addPrizeRow(prize.name, prize.weight));
+}
+
+$('addPrize').addEventListener('click', () => {
+  addPrizeRow();
+  $('prizeRows').lastElementChild.querySelector('.prize-name').focus();
+});
+
+$('prizeForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const prizes = [...$('prizeRows').children].map(row => ({
+    name: row.querySelector('.prize-name').value.trim(),
+    weight: row.querySelector('.prize-weight').valueAsNumber,
+  }));
+  if (prizes.some(prize => !prize.name)) {
+    $('prizeSettingsStatus').textContent = 'Every prize needs a name.';
+    return;
+  }
+  store.set(PRIZE_KEY, prizes);
+  const saved = JSON.stringify(loadPrizes()) === JSON.stringify(prizes);
+  $('prizeSettingsStatus').textContent = saved ? 'Prize settings saved.' : 'Could not save prize settings in this browser.';
+});
