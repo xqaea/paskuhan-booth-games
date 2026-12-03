@@ -71,14 +71,6 @@ function drawWheel() {
   ctx.strokeStyle = '#ffc107';
   ctx.lineWidth = 8;
   ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * .13, 0, TURN);
-  ctx.fillStyle = '#ffc107';
-  ctx.fill();
-  ctx.font = `${radius * .14}px ${EMOJI_FONT}`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('🎄', 0, 2);
 }
 
 const normalizeAngle = angle => ((angle % TURN) + TURN) % TURN;
@@ -88,6 +80,7 @@ function spin() {
   round.spinAvailable = false;
   spinning = true;
   $('spinBtn').disabled = true;
+  $('spinBtn').textContent = 'Spinning…';
   $('wheelNext').disabled = true;
   $('prize').textContent = '';
   const slices = displayedSlices;
@@ -115,6 +108,7 @@ function spin() {
     wheelRot = normalizeAngle(wheelRot);
     spinning = false;
     $('wheelNext').disabled = false;
+    $('spinBtn').textContent = 'Spin complete';
     $('prize').textContent = `🎉 ${winner.name} 🎉`;
     Sound.sfx('win');
   });

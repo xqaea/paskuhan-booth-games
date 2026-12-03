@@ -93,10 +93,14 @@
     <!-- WHEEL -->
     <section class="screen" id="wheel">
       <h2>🎡 Prize Wheel</h2>
-      <div id="wheelWrap"><div id="pointer"></div><canvas id="wheelCanvas"></canvas></div>
-      <ul id="wheelOdds" aria-label="Prize chances"></ul>
+      <div id="wheelWrap">
+        <div id="pointer" aria-hidden="true"></div>
+        <canvas id="wheelCanvas" aria-hidden="true"></canvas>
+        <button type="button" class="btn" id="spinBtn" onclick="spin()">Tap to spin</button>
+      </div>
       <div id="prize" role="status"></div>
-      <div class="row"><button class="btn" id="spinBtn" onclick="spin()">SPIN!</button><button class="btn sec" id="wheelNext" onclick="nextPlayer()">Next Player</button></div>
+      <ul id="wheelOdds" aria-label="Prize chances"></ul>
+      <button type="button" class="btn sec" id="wheelNext" onclick="nextPlayer()">Next Player</button>
     </section>
 
     <section class="screen" id="prizeSettings">

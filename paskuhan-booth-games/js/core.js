@@ -8,7 +8,13 @@ function go(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active', s.id===id));
   if(id==='board') renderBoard();
   if(id==='prizeSettings') renderPrizeSettings();
-  if(id==='wheel') { renderWheelOdds(); drawWheel(); $('prize').textContent=''; $('spinBtn').disabled=false; }
+  if (id === 'wheel') {
+    renderWheelOdds();
+    drawWheel();
+    $('prize').textContent = '';
+    $('spinBtn').textContent = 'Tap to spin';
+    $('spinBtn').disabled = false;
+  }
   if(id==='tree') { renderTree(); startCycle(); }
   Sound.sfx('click');
 }
