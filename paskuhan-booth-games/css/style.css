@@ -291,3 +291,9 @@ button.gcard strong {
 @media (max-width: 420px) {
   .score-entry { grid-template-columns: 1fr; }
 }
+
+#treePager { display: flex; align-items: center; justify-content: center; gap: 12px; }
+#treePager[hidden] { display: none; }
+#treePager .btn { min-width: 44px; min-height: 44px; padding: 4px 10px; }
+#treePager .btn:disabled { opacity: .45; cursor: default; }
+#treePageLabel { font-weight: 700; font-variant-numeric: tabular-nums; }

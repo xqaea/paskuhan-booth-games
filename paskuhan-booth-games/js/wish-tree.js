@@ -2,6 +2,7 @@
 const TREE_KEY='paskuhan_tree_v1';
 const VAL_COLOR={love:'#e91e63',hope:'#ffb300',joy:'#43a047'}, VAL_NAME={love:'💞 Love',hope:'🌟 Hope',joy:'🎶 Joy'};
 let treeDesign=ORNAMENTS[0], treeVal='love', cycleIv=null, cycleI=0;
+let treePage = 0, visibleWishes = [];
 const ornHTML = d => d.startsWith('ball:') ? `<div class="ball ${d.slice(5)}"></div>` : d;
 // fixed ornament slots inside the tree triangle (percent of box)
 const SLOTS=(()=>{ let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647; const pts=[];
@@ -30,17 +31,44 @@ $('designPick').querySelectorAll('.dz').forEach(el=>el.onclick=()=>{ treeDesign=
 $('valPick').querySelectorAll('button').forEach((b,i)=>{ if(!i) b.classList.add('sel'); b.onclick=()=>{ treeVal=b.dataset.v; $('valPick').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b)); Sound.sfx('click'); }; });
 $('treeMsg').addEventListener('input',()=>$('msgCount').textContent=$('treeMsg').value.length);
 function treeList(){ return store.get(TREE_KEY,[]); }
-function renderTree(newIdx=-1){
-  const list=treeList().slice(-SLOTS.length);
-  $('treeBox').innerHTML = TREE_SVG + list.map((o,i)=>{ const s=SLOTS[i]; return `<div class="orn ring-${o.v}${i===newIdx?' new':''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%" title="${esc(o.n)}">${ornHTML(o.d)}</div>`; }).join('');
-  $('treeBox').querySelectorAll('.orn').forEach(el=>el.onclick=e=>{ e.stopPropagation(); showOrn(list[+el.dataset.i]); });
-  const total=treeList().length;
-  $('treeStats').textContent = total ? `✨ ${total} wish${total>1?'es':''} on our tree` : '';
-  if(!total) $('treeCaption').innerHTML='🎄 Our tree is waiting for its first ornament. Be the first to hang your wish!';
-  else if(newIdx<0) caption(list.length-1);
+function renderTree(page, animateLast = false) {
+  const wishes = treeList();
+  const pageCount = Math.max(1, Math.ceil(wishes.length / SLOTS.length));
+  treePage = Math.max(0, Math.min(page ?? pageCount - 1, pageCount - 1));
+  const start = treePage * SLOTS.length;
+  visibleWishes = wishes.slice(start, start + SLOTS.length);
+  cycleI = visibleWishes.length - 1;
+
+  $('treePager').hidden = pageCount === 1;
+  $('olderTree').disabled = treePage === 0;
+  $('newerTree').disabled = treePage === pageCount - 1;
+  $('treePageLabel').textContent = `Tree ${treePage + 1} of ${pageCount}`;
+  $('treeBox').innerHTML = TREE_SVG + visibleWishes.map((wish, index) => {
+    const {x, y} = SLOTS[index];
+    const isNew = animateLast && index === cycleI ? ' new' : '';
+    return `<div class="orn ring-${wish.v}${isNew}" data-i="${index}" style="left:${x}%;top:${y}%" title="${esc(wish.n)}">${ornHTML(wish.d)}</div>`;
+  }).join('');
+  $('treeBox').querySelectorAll('.orn').forEach(ornament => {
+    ornament.onclick = event => {
+      event.stopPropagation();
+      showOrn(visibleWishes[Number(ornament.dataset.i)]);
+    };
+  });
+  $('treeStats').textContent = wishes.length ? `✨ ${wishes.length} wish${wishes.length === 1 ? '' : 'es'} posted` : '';
+  if (visibleWishes.length) caption(cycleI);
+  else $('treeCaption').textContent = '🎄 Our tree is waiting for its first ornament. Be the first to hang your wish!';
 }
+
+for (const [id, direction] of [['olderTree', -1], ['newerTree', 1]]) {
+  $(id).addEventListener('click', () => {
+    renderTree(treePage + direction);
+    startCycle();
+  });
+}
+
 function caption(i){
-  const list=treeList().slice(-SLOTS.length), o=list[i]; if(!o) return;
+  const o = visibleWishes[i];
+  if (!o) return;
   $('treeBox').querySelectorAll('.orn').forEach(el=>el.classList.toggle('hl',+el.dataset.i===i));
   $('treeCaption').innerHTML=`<b>${esc(o.n)}</b><span class="vt" style="background:${VAL_COLOR[o.v]}">${VAL_NAME[o.v]}</span><br>“${esc(o.m)}”`;
 }
@@ -52,11 +80,11 @@ function hangOrnament(){
   const list=treeList(); list.push({n,m,d:treeDesign,v:treeVal,t:Date.now()}); store.set(TREE_KEY,list);
   $('treeName').value='';
   $('treeMsg').value=''; $('msgCount').textContent=0;
-  const shown=Math.min(list.length,SLOTS.length)-1; renderTree(shown); caption(shown); cycleI=shown;
+  renderTree(undefined, true);
   Sound.sfx('hang'); toast('Your ornament is on the tree! 🎄 Merry Christmas!',2500);
-  stopCycle(); setTimeout(startCycle,4000);
+  startCycle();
 }
-function startCycle(){ stopCycle(); cycleIv=setInterval(()=>{ const len=Math.min(treeList().length,SLOTS.length); if(!len) return; cycleI=(cycleI+1)%len; caption(cycleI); },CONFIG.displayCycleSeconds*1000); }
+function startCycle(){ stopCycle(); cycleIv=setInterval(()=>{ const len=visibleWishes.length; if(!len) return; cycleI=(cycleI+1)%len; caption(cycleI); },CONFIG.displayCycleSeconds*1000); }
 function stopCycle(){ clearInterval(cycleIv); cycleIv=null; }
 function toggleDisplay(){ document.body.classList.toggle('display'); if(document.body.classList.contains('display')) toast('Display Mode: press Esc to exit',2500); }
 function resetTree(){ if(prompt('Type RESET to remove all ornaments from the tree:')==='RESET'){ localStorage.removeItem(TREE_KEY); renderTree(); toast('The tree has been cleared.'); } }
