@@ -250,3 +250,43 @@ button.gcard strong {
   #attGlyphs { display: none; }
   .att-tap { animation: none; }
 }
+
+.score-card {
+  width: min(100%, 540px);
+  padding: 16px 18px;
+  border: 1px solid #ffdc7c66;
+  border-radius: 16px;
+  background: #102345;
+  box-shadow: 0 10px 24px #0003;
+  text-align: left;
+}
+.score-card label {
+  display: block;
+  margin-bottom: 8px;
+  color: #ffe09a;
+  font-size: .95rem;
+  font-weight: 750;
+}
+.score-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.score-entry input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid #9eb7db;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #20385d;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+}
+.score-entry input::placeholder { color: #c4d4ec; }
+.score-entry :focus-visible { outline: 2px solid #ffe09a; outline-offset: 3px; }
+.score-entry .btn { box-shadow: none; font-size: 1rem; padding: 9px 14px; }
+@media (max-width: 420px) {
+  .score-entry { grid-template-columns: 1fr; }
+}

@@ -31,16 +31,16 @@ function startGame(game) {
 
 function finish(game, score) {
   if (round) return;
-  const rank = saveScore(game, score, 'Guest');
   Sound.sfx('win');
   const target = CONFIG.spinThreshold[game];
-  round = {spinAvailable: score >= target};
+  round = {game, score, posted: false, spinAvailable: score >= target};
   go('result');
   $('resTitle').textContent = GAME_INFO[game].name + ' – Finished! 🎉';
   $('resScore').textContent = score;
-  $('resRank').textContent = rank
-    ? `🏆 Your score is #${rank} on the leaderboard!`
-    : 'Your score finished outside the top 10.';
+  $('resRank').textContent = '';
+  $('scoreForm').reset();
+  $('scoreNickname').setCustomValidity('');
+  $('scoreForm').hidden = false;
   $('resMsg').textContent = GAME_INFO[game].msg;
   $('resBtns').innerHTML = (round.spinAvailable
     ? '<button class="btn" onclick="go(\'wheel\')">🎡 Spin the Prize Wheel!</button>'
@@ -48,3 +48,22 @@ function finish(game, score) {
     '<button class="btn" onclick="nextPlayer()">Next Player</button>' +
     '<button class="btn sec" onclick="go(\'tree\')">🎄 Hang a Wish</button>';
 }
+
+$('scoreNickname').addEventListener('input', event => event.target.setCustomValidity(''));
+$('scoreForm').addEventListener('submit', event => {
+  event.preventDefault();
+  if (current !== 'result' || !round || round.posted) return;
+  const field = $('scoreNickname');
+  const name = field.value.trim();
+  if (!name) {
+    field.setCustomValidity('Enter a name to post your score.');
+    field.reportValidity();
+    return;
+  }
+  const rank = saveScore(round.game, round.score, name);
+  round.posted = true;
+  $('scoreForm').hidden = true;
+  $('resRank').textContent = rank
+    ? `🏆 Your score is #${rank} on the leaderboard!`
+    : 'Your score finished outside the top 10.';
+});

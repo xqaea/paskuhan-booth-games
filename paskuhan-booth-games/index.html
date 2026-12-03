@@ -78,6 +78,13 @@
     <section class="screen" id="result">
       <h2 id="resTitle">Game Over!</h2>
       <div class="result-big" id="resScore">0</div>
+      <form id="scoreForm" class="score-card">
+        <label for="scoreNickname">Your leaderboard name</label>
+        <div class="score-entry">
+          <input type="text" id="scoreNickname" placeholder="e.g. North Star" maxlength="20" required autocomplete="off" spellcheck="false">
+          <button type="submit" class="btn">Post Score</button>
+        </div>
+      </form>
       <div id="resRank" class="sub" role="status"></div>
       <div class="msg" id="resMsg"></div>
       <div class="row" id="resBtns"></div>
