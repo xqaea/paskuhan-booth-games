@@ -50,6 +50,7 @@ function hangOrnament(){
   if(!n){ toast('Please type your name ✍️'); $('treeName').focus(); return; }
   if(!m){ toast('Please write a short message 💌'); $('treeMsg').focus(); return; }
   const list=treeList(); list.push({n,m,d:treeDesign,v:treeVal,t:Date.now()}); store.set(TREE_KEY,list);
+  $('treeName').value='';
   $('treeMsg').value=''; $('msgCount').textContent=0;
   const shown=Math.min(list.length,SLOTS.length)-1; renderTree(shown); caption(shown); cycleI=shown;
   Sound.sfx('hang'); toast('Your ornament is on the tree! 🎄 Merry Christmas!',2500);
