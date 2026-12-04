@@ -16,6 +16,7 @@ function go(id){
     $('spinBtn').disabled = false;
   }
   if(id==='tree') { renderTree(); startCycle(); }
+  if (id === 'home') resetIdle();
   Sound.sfx('click');
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(document.body.classList.contains('display')) toggleDisplay(); else go('home'); } });
